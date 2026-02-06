@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Shopping Cart</title></head>
+<body>
+<div th:replace="~{fragments/menu :: navbar}"></div>
+<h1>Your Cart</h1>
+<table border="1">
+  <tr>
+    <th>Product</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th>Actions</th>
+  </tr>
+  <tr th:each="item : ${cartItems}">
+    <td th:text="${item.product.name}"></td>
+    <td th:text="${item.product.price}"></td>
+    <td th:text="${item.quantity}"></td>
+    <td th:text="${item.totalPrice}"></td>
+    <td>
+      <form th:action="@{/cart/update}" method="post" style="display:inline;">
+        <input type="hidden" name="productId" th:value="${item.product.id}"/>
+        <button type="submit" name="action" value="increase">+</button>
+        <button type="submit" name="action" value="decrease">-</button>
+        <button type="submit" name="action" value="remove">Remove</button>
+      </form>
+    </td>
+  </tr>
+</table>
+<h3>Grand Total: <span th:text="${grandTotal}"></span> pln</h3>
+<a th:href="@{/shop}">Back to Shop</a>
+</body>
+</html>

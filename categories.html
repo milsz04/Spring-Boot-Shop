@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Categories</title>
+</head>
+<body>
+<div th:replace="~{fragments/menu :: navbar}"></div>
+<h1>Categories</h1>
+<a th:href="@{/categories/add}">Add Category</a>
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Code</th>
+        <th>Action</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="cat : ${categories}">
+        <td th:text="${cat.id}"></td>
+        <td th:text="${cat.name}"></td>
+        <td th:text="${cat.code}"></td>
+        <td>
+            <a th:href="@{/categories/edit/{id}(id=${cat.id})}">Edit</a>
+            <a th:href="@{/categories/delete/{id}(id=${cat.id})}">Remove</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

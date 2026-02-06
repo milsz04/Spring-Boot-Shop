@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Fragment</title>
+</head>
+<body>
+<nav th:fragment="navbar" style="background: #f4f4f4; padding: 10px; margin-bottom: 20px;">
+  <a th:href="@{/author}">Author Info</a> |
+  <a th:href="@{/shop}">Shop</a> |
+  <a th:href="@{/cart}">My Cart</a> |
+
+  <span sec:authorize="hasRole('ADMIN')">
+            <a th:href="@{/products}">Manage Products</a> |
+            <a th:href="@{/categories}">Manage Categories</a> |
+            <a th:href="@{/products/add}">Add New Product</a> |
+        </span>
+
+  <form th:action="@{/logout}" method="post" style="display:inline;">
+    <button type="submit">Logout</button>
+  </form>
+</nav>
+</body>
+</html>

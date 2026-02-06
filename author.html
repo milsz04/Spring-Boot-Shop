@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Author Information</title>
+</head>
+<body>
+<div th:replace="~{fragments/menu :: navbar}"></div>
+
+<div style="padding: 20px; font-family: sans-serif;">
+  <h1>Author Information</h1>
+  <hr>
+  <p><strong>Name:</strong> Miłosz Szynka</p>
+  <p><strong>Project:</strong> Web System Programming - Lab Spring 1,2,3</p>
+  <p><strong>Topic:</strong> Spring Boot, JPA, Security, and Shopping Cart</p>
+  <br>
+  <a th:href="@{/shop}">Back to Shop</a>
+</div>
+</body>
+</html>
